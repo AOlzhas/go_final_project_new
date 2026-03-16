@@ -1,6 +1,7 @@
 package server
 
 import (
+	"log"
 	"net/http"
 	"os"
 
@@ -17,6 +18,8 @@ func Run() error {
 
 	webDir := "./web"
 	http.Handle("/", http.FileServer(http.Dir(webDir)))
+
+	log.Printf("starting server on port %s", port)
 
 	return http.ListenAndServe(":"+port, nil)
 }

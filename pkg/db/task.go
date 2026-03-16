@@ -74,7 +74,7 @@ func GetTask(id string) (*Task, error) {
 	err := DB.QueryRow(query, id).Scan(&t.ID, &t.Date, &t.Title, &t.Comment, &t.Repeat)
 	if err != nil {
 		if err == sql.ErrNoRows {
-			return nil, fmt.Errorf("задача не найдена")
+			return nil, fmt.Errorf("task not found")
 		}
 		return nil, err
 	}
@@ -100,7 +100,7 @@ func UpdateTask(task *Task) error {
 	}
 
 	if count == 0 {
-		return fmt.Errorf("задача не найдена")
+		return fmt.Errorf("task not found")
 	}
 
 	return nil
@@ -118,7 +118,7 @@ func DeleteTask(id string) error {
 	}
 
 	if count == 0 {
-		return fmt.Errorf("задача не найдена")
+		return fmt.Errorf("task not found")
 	}
 
 	return nil
@@ -136,7 +136,7 @@ func UpdateDate(next, id string) error {
 	}
 
 	if count == 0 {
-		return fmt.Errorf("задача не найдена")
+		return fmt.Errorf("task not found")
 	}
 
 	return nil

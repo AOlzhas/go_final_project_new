@@ -44,23 +44,23 @@ func addTaskHandler(w http.ResponseWriter, r *http.Request) {
 	var task db.Task
 
 	if err := json.NewDecoder(r.Body).Decode(&task); err != nil {
-		writeError(w, err)
+		writeError(w, http.StatusBadRequest, err)
 		return
 	}
 
 	if task.Title == "" {
-		writeError(w, errors.New("не указан заголовок задачи"))
+		writeError(w, http.StatusBadRequest, errors.New("title is required"))
 		return
 	}
 
 	if err := checkDate(&task); err != nil {
-		writeError(w, err)
+		writeError(w, http.StatusBadRequest, err)
 		return
 	}
 
 	id, err := db.AddTask(&task)
 	if err != nil {
-		writeError(w, err)
+		writeError(w, http.StatusInternalServerError, err)
 		return
 	}
 
